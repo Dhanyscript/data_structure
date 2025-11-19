@@ -1,0 +1,86 @@
+// Solution One
+
+Algorithm Sum_Distinct(Set1, m, Set2, n)
+    // Set1 and Set2 are arrays
+    // m and n are their lengths
+
+    Initialize sum ← 0
+
+    // Check elements in Set1 that are NOT in Set2
+    For i ← 0 to m-1 do
+        found ← false
+        For j ← 0 to n-1 do
+            If Set1[i] = Set2[j] then
+                found ← true
+            EndIf
+        EndFor
+
+        If found = false then
+            sum ← sum + Set1[i]
+        EndIf
+    EndFor
+
+    // Check elements in Set2 that are NOT in Set1
+    For i ← 0 to n-1 do
+        found ← false
+        For j ← 0 to m-1 do
+            If Set2[i] = Set1[j] then
+                found ← true
+            EndIf
+        EndFor
+
+        If found = false then
+            sum ← sum + Set2[i]
+        EndIf
+    EndFor
+
+    Output sum
+EndAlgorithm
+
+// Solution Two
+
+Algorithm Orthogonality_Test(AllV1, AllV2, n, length)
+
+    // ---- PROCEDURE VERSION ----
+    Procedure dot_product_proc(v1, v2, length, ps)
+        ps ← 0
+        For i ← 0 to length-1 do
+            ps ← ps + v1[i] * v2[i]
+        EndFor
+    EndProcedure
+
+    // ---- FUNCTION VERSION ----
+    Function dot_product_fun(v1, v2, length)
+        sum ← 0
+        For i ← 0 to length-1 do
+            sum ← sum + v1[i] * v2[i]
+        EndFor
+        Return sum
+    EndFunction
+
+
+    // ---- ORTHOGONALITY CHECK USING PROCEDURE ----
+    For k ← 0 to n-1 do
+        Call dot_product_proc(AllV1[k], AllV2[k], length, ps)
+
+        If ps = 0 then
+            Output "Pair ", k, " is orthogonal (procedure)"
+        Else
+            Output "Pair ", k, " is NOT orthogonal (procedure)"
+        EndIf
+    EndFor
+
+
+    // ---- ORTHOGONALITY CHECK USING FUNCTION ----
+    For k ← 0 to n-1 do
+        ps ← dot_product_fun(AllV1[k], AllV2[k], length)
+
+        If ps = 0 then
+            Output "Pair ", k, " is orthogonal (function)"
+        Else
+            Output "Pair ", k, " is NOT orthogonal (function)"
+        EndIf
+    EndFor
+
+EndAlgorithm
+
